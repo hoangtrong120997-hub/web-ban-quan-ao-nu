@@ -154,26 +154,32 @@
     #n2sSantaBtn b { font-size: 12px; font-weight: 700; color: #292524; }
 
     .n2s-sleigh-wrap {
-      position: fixed; top: 56px; left: 0; z-index: 9995;
+      position: fixed; top: 96px; left: 0; z-index: 9995;
       pointer-events: none;
-      animation: n2sFlyAcross 6.2s linear forwards;
+      animation: n2sFlyAcross 10.5s linear forwards;
     }
     .n2s-sleigh-bob {
-      display: flex; flex-direction: column; align-items: flex-start;
-      animation: n2sBob 1.3s ease-in-out infinite alternate;
+      display: inline-flex; flex-direction: row; align-items: center; gap: 6px;
+      animation: n2sBob 1.5s ease-in-out infinite alternate;
     }
     .n2s-santa-bubble {
-      margin-left: 44px; margin-bottom: -4px;
-      background: #fff; color: #9f1239; font-size: 12px; font-weight: 600;
-      padding: 5px 11px; border-radius: 999px; white-space: nowrap;
-      border: 1.5px solid #fecdd3;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      position: relative;
+      background: rgba(255, 255, 255, 0.96); color: #9f1239;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.2px;
+      padding: 7px 14px; border-radius: 999px; white-space: nowrap;
+      border: 1.5px solid #fda4af;
+      box-shadow: 0 4px 14px rgba(159, 18, 57, 0.16);
+    }
+    .n2s-santa-bubble::after {
+      content: ''; position: absolute; right: -10px; top: 50%;
+      width: 10px; height: 2px; background: #fbbf24;
+      transform: translateY(-50%);
     }
     .n2s-twinkle { animation: n2sBlink 0.7s ease-in-out infinite alternate; }
 
     @keyframes n2sFlyAcross {
-      from { transform: translate3d(-240px, 0, 0); }
-      to { transform: translate3d(calc(100vw + 240px), 10px, 0); }
+      from { transform: translate3d(-520px, 0, 0); }
+      to { transform: translate3d(calc(100vw + 80px), 10px, 0); }
     }
     @keyframes n2sBob {
       from { transform: translate3d(0, -6px, 0); }
