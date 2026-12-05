@@ -120,24 +120,47 @@
   const style = document.createElement('style');
   style.id = 'n2s-xmas-lite-style';
   style.textContent = `
-        #n2sPineGarland {
-      position: fixed; top: 0; left: 0; right: 0; height: 22px;
+            #n2sPineGarland {
+      position: relative; width: 100%; height: 28px;
+      background: linear-gradient(180deg, #0b1912 0%, #111111 100%);
       pointer-events: none; z-index: 9990; overflow: visible;
+    }
+    #n2sPineGarland::before {
+      content: ''; position: absolute; inset: 0 0 -8px 0;
       background-repeat: repeat-x;
       background-position: top center;
-      background-size: 160px 18px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='18' viewBox='0 0 160 18'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M0 2 Q40 12 80 3 T160 2' stroke='%2314532d' stroke-width='3'/%3E%3Cpath d='M8 3 L3 10 M16 5 L12 12 M26 7 L22 14 M36 8 L34 15 M46 8 L49 15 M56 7 L61 13 M68 5 L73 11 M88 4 L83 11 M98 6 L94 13 M110 8 L107 15 M122 8 L125 15 M134 7 L139 13 M146 5 L151 11' stroke='%23166534' stroke-width='2'/%3E%3Cpath d='M12 4 L18 11 M30 7 L37 13 M50 7 L44 13 M72 4 L66 10 M92 5 L99 12 M116 8 L111 14 M138 6 L132 12' stroke='%2322c55e' stroke-width='1.3' opacity='0.85'/%3E%3C/g%3E%3Ccircle cx='39' cy='10' r='2.3' fill='%23dc2626'/%3E%3Ccircle cx='43' cy='11' r='2.1' fill='%23ef4444'/%3E%3Ccircle cx='118' cy='10' r='2.3' fill='%23dc2626'/%3E%3Ccircle cx='122' cy='11' r='2.1' fill='%23ef4444'/%3E%3Ccircle cx='80' cy='7' r='2.2' fill='%23facc15'/%3E%3Ccircle cx='158' cy='6' r='2' fill='%23facc15'/%3E%3C/svg%3E");
+      background-size: 220px 34px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='34' viewBox='0 0 220 34'%3E%3Cdefs%3E%3CradialGradient id='r' cx='35%25' cy='30%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23fca5a5'/%3E%3Cstop offset='45%25' stop-color='%23dc2626'/%3E%3Cstop offset='100%25' stop-color='%237f1d1d'/%3E%3C/radialGradient%3E%3CradialGradient id='g' cx='35%25' cy='30%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23fef08a'/%3E%3Cstop offset='50%25' stop-color='%23eab308'/%3E%3Cstop offset='100%25' stop-color='%23a16207'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M0 4 Q55 21 110 6 T220 4' stroke='%230a2e1a' stroke-width='7'/%3E%3Cpath d='M0 5 Q55 20 110 7 T220 5' stroke='%2314532d' stroke-width='4.5'/%3E%3Cpath d='M8 5 L2 14 M16 7 L9 18 M25 10 L18 21 M35 12 L29 24 M46 14 L42 26 M58 14 L57 26 M70 13 L73 25 M82 11 L87 22 M94 9 L100 19 M106 7 L112 17 M118 8 L113 18 M129 10 L123 21 M141 12 L136 24 M153 14 L150 26 M165 14 L167 26 M177 13 L182 24 M189 10 L196 21 M201 7 L209 17 M212 5 L218 14' stroke='%23166534' stroke-width='2.6'/%3E%3Cpath d='M12 6 L19 15 M22 9 L30 18 M34 11 L43 20 M48 13 L40 22 M62 13 L53 23 M76 11 L68 21 M88 9 L80 18 M102 6 L95 16 M124 9 L132 18 M137 11 L146 21 M151 13 L143 23 M168 13 L160 23 M182 11 L174 20 M195 8 L187 17 M207 6 L200 15' stroke='%2322c55e' stroke-width='1.5' opacity='0.88'/%3E%3Cpath d='M42 13 L47 22 M64 13 L68 21 M158 13 L154 22 M176 11 L171 20' stroke='%2386efac' stroke-width='1' opacity='0.65'/%3E%3C/g%3E%3Cline x1='55' y1='14' x2='55' y2='21' stroke='%23facc15' stroke-width='1'/%3E%3Ccircle cx='55' cy='24.5' r='4.6' fill='url(%23r)'/%3E%3Ccircle cx='53.5' cy='23' r='1.1' fill='%23fff' opacity='0.85'/%3E%3Cline x1='165' y1='14' x2='165' y2='21' stroke='%23facc15' stroke-width='1'/%3E%3Ccircle cx='165' cy='24.5' r='4.6' fill='url(%23g)'/%3E%3Ccircle cx='163.5' cy='23' r='1.1' fill='%23fff' opacity='0.85'/%3E%3Ccircle cx='108' cy='10' r='2.3' fill='%23ef4444'/%3E%3Ccircle cx='112.5' cy='11.5' r='2.1' fill='%23dc2626'/%3E%3Ccircle cx='110' cy='13.8' r='2' fill='%23b91c1c'/%3E%3Ccircle cx='28' cy='12' r='2' fill='%23facc15'/%3E%3Ccircle cx='83' cy='13' r='2' fill='%23f87171'/%3E%3Ccircle cx='138' cy='13' r='2' fill='%23f87171'/%3E%3Ccircle cx='193' cy='11' r='2' fill='%23facc15'/%3E%3C/svg%3E");
     }
+    #n2sPineGarland::after {
+      content: ''; position: absolute; inset: 0 0 -4px 0;
+      background-repeat: repeat-x;
+      background-position: top center;
+      background-size: 220px 30px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='30' viewBox='0 0 220 30'%3E%3Ccircle cx='28' cy='12' r='4.5' fill='%23fef08a' opacity='0.45'/%3E%3Ccircle cx='28' cy='12' r='1.7' fill='%23fffbeb'/%3E%3Ccircle cx='83' cy='13' r='4.2' fill='%23fde047' opacity='0.4'/%3E%3Ccircle cx='83' cy='13' r='1.5' fill='%23fff'/%3E%3Ccircle cx='138' cy='13' r='4.2' fill='%23fef08a' opacity='0.45'/%3E%3Ccircle cx='138' cy='13' r='1.6' fill='%23fffbeb'/%3E%3Ccircle cx='193' cy='11' r='4.5' fill='%23fde047' opacity='0.42'/%3E%3Ccircle cx='193' cy='11' r='1.7' fill='%23fff'/%3E%3C/svg%3E");
+      animation: n2sBlink 2.2s ease-in-out infinite alternate;
+    }
+    body.n2s-scrolling #n2sPineGarland::after,
+    body.n2s-scrolling .n2s-pine-bell { animation-play-state: paused; }
     .n2s-pine-corner {
-      position: fixed; top: 0; z-index: 9991; pointer-events: none;
-      width: 68px; height: 42px;
+      position: absolute; top: 0; z-index: 9991; pointer-events: none;
+      width: 66px; height: 52px;
     }
     .n2s-pine-corner.left { left: 0; }
     .n2s-pine-corner.right { right: 0; transform: scaleX(-1); }
-    @media (max-width: 768px) {
-      .n2s-pine-corner { width: 46px; height: 28px; }
+    .n2s-pine-bell {
+      transform-origin: 20px 18px;
+      animation: n2sBellSway 2.8s ease-in-out infinite alternate;
     }
-    @keyframes n2sBlink { from { opacity: 0.45; } to { opacity: 1; } }
+    @keyframes n2sBellSway {
+      from { transform: rotate(-4deg); }
+      to { transform: rotate(4deg); }
+    }
+    @media (max-width: 768px) {
+      #n2sPineGarland { height: 22px; }
+      .n2s-pine-corner { width: 44px; height: 36px; }
+    }
+    @keyframes n2sBlink { from { opacity: 0.35; } to { opacity: 1; } } to { opacity: 1; } }
 
     #n2sSnowCanvas {
       position: fixed; inset: 0; width: 100%; height: 100%;
@@ -193,33 +216,39 @@
   `;
   document.head.appendChild(style);
 
-    // 1. Dải cành thông Noel SVG siêu nhẹ ở mép trên cùng
+      // 1. Dải cành thông Noel 3D + đèn vàng ấm ở trên cùng (không che chữ topbar)
   const garland = document.createElement('div');
   garland.id = 'n2sPineGarland';
-  document.body.appendChild(garland);
 
   const cornerSvg = `
-    <svg viewBox="0 0 80 50" width="100%" height="100%" aria-hidden="true">
+    <svg viewBox="0 0 80 62" width="100%" height="100%" aria-hidden="true">
       <g fill="none" stroke-linecap="round">
-        <path d="M0 0 Q22 10 48 6" stroke="#14532d" stroke-width="5"/>
-        <path d="M0 4 Q14 22 10 42" stroke="#14532d" stroke-width="4.5"/>
-        <path d="M6 6 L22 18 M14 5 L32 14 M24 6 L42 12 M4 14 L18 26 M5 24 L16 34" stroke="#166534" stroke-width="2.6"/>
-        <path d="M10 3 L26 11 M18 3 L36 8 M3 10 L14 21 M3 20 L13 30" stroke="#22c55e" stroke-width="1.5" opacity="0.9"/>
+        <path d="M0 2 Q26 11 56 7" stroke="#0a2e1a" stroke-width="6.5"/>
+        <path d="M2 4 Q16 26 11 52" stroke="#0a2e1a" stroke-width="5.5"/>
+        <path d="M6 7 L25 20 M16 6 L36 16 M28 7 L48 13 M5 17 L21 31 M6 29 L19 42" stroke="#166534" stroke-width="3"/>
+        <path d="M10 4 L29 12 M20 4 L40 9 M3 13 L16 25 M4 25 L15 37" stroke="#22c55e" stroke-width="1.6" opacity="0.9"/>
       </g>
-      <path d="M12 12 C4 7 4 19 12 15 C20 19 20 7 12 12 Z" fill="#e11d48"/>
-      <path d="M12 14 L8 23 M12 14 L16 23" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/>
-      <circle cx="12" cy="13.5" r="2.6" fill="#fb7185"/>
-      <circle cx="28" cy="11" r="2.6" fill="#dc2626"/>
-      <circle cx="32" cy="13" r="2.2" fill="#ef4444"/>
-      <circle cx="18" cy="23" r="2.3" fill="#facc15"/>
+      <g class="n2s-pine-bell">
+        <path d="M20 19 C15 19 13 28 11 31 L29 31 C27 28 25 19 20 19 Z" fill="#facc15" stroke="#b45309" stroke-width="1.2"/>
+        <circle cx="20" cy="32.5" r="2.2" fill="#d97706"/>
+        <path d="M16.5 22 Q18 25 16.5 28" stroke="#fef9c3" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      </g>
+      <path d="M19 16 C9 9 9 23 19 19 C29 23 29 9 19 16 Z" fill="#e11d48"/>
+      <path d="M19 18 L14 28 M19 18 L24 28" stroke="#be123c" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="19" cy="17.5" r="3" fill="#fb7185"/>
+      <circle cx="34" cy="13" r="2.8" fill="#dc2626"/>
+      <circle cx="38.5" cy="15" r="2.3" fill="#ef4444"/>
+      <circle cx="35.5" cy="17.5" r="2.1" fill="#b91c1c"/>
     </svg>`;
 
   ['left', 'right'].forEach((side) => {
     const c = document.createElement('div');
     c.className = `n2s-pine-corner ${side}`;
     c.innerHTML = cornerSvg;
-    document.body.appendChild(c);
+    garland.appendChild(c);
   });
+
+  document.body.prepend(garland);
 
   // 2. Nút gọi Ông Già Noel Chibi
   const btn = document.createElement('button');
