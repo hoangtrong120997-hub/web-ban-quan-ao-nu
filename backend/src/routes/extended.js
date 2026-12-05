@@ -1118,8 +1118,35 @@ router.get('/admin/reports', requirePerm('THONG_KE'), async (req, res, next) => 
 });
 
 // ============================================================
-// 10. TRA CUU VAN CHUYEN/THANH TOAN, HO SO & DOI MAT KHAU KHACH (F06, 2.3.12)
+// 10. BAT BUOC DANG NHAP KHI MUA HANG, HO SO KHACH & TRA CUU (F05, F06, 2.3.12)
 // ============================================================
+
+// Bat buoc khach hang phai dang nhap truoc khi tao don hang + tu dong gan MaTK
+router.post('/orders', requireCustomer, (req, res, next) => {
+  try {
+    const c = req.customer;
+    if (!req.body) req.body = {};
+    if (!req.body.email && c.Email) req.body.email = c.Email;
+    if (!req.body.hoTenNguoiNhan && !req.body.hoTen && c.HoTen) {
+      req.body.hoTenNguoiNhan = c.HoTen;
+    }
+
+    const origJson = res.json.bind(res);
+    res.json = (body) => {
+      if (res.statusCode >= 200 && res.statusCode < 300 && body) {
+        const maDH = body.maDH || body.MaDH || (body.order && (body.order.MaDH || body.order.maDH));
+        if (maDH) {
+          pool.query('UPDATE DONHANG SET MaTK = ? WHERE MaDH = ?', [c.MaTK, maDH]).catch(() => {});
+        }
+      }
+      return origJson(body);
+    };
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
+
 router.get('/orders/lookup-extra', async (req, res, next) => {
   try {
     const maDH = String(req.query.maDH || '').trim();
@@ -1160,8 +1187,8 @@ router.get('/orders/lookup-extra', async (req, res, next) => {
 router.get('/customer/me', requireCustomer, async (req, res, next) => {
   try {
     const c = req.customer;
-    const conds = [];
-    const params = [];
+    const conds = ['MaTK = ?'];
+    const params = [c.MaTK];
     if (c.SoDienThoai && String(c.SoDienThoai).trim()) {
       conds.push("REPLACE(SoDienThoai, ' ', '') = REPLACE(?, ' ', '')");
       params.push(String(c.SoDienThoai).trim());
@@ -1171,38 +1198,56 @@ router.get('/customer/me', requireCustomer, async (req, res, next) => {
       params.push(String(c.Email).trim());
     }
 
+    const [ordRows] = await pool.query(
+      `SELECT * FROM DONHANG WHERE ${conds.join(' OR ')} ORDER BY NgayDat DESC LIMIT 50`,
+      params
+    );
+
     let orders = [];
-    if (conds.length) {
-      const [ordRows] = await pool.query(
-        `SELECT * FROM DONHANG WHERE ${conds.join(' OR ')} ORDER BY NgayDat DESC LIMIT 30`,
-        params
+    let returns = [];
+    if (ordRows.length) {
+      const codes = ordRows.map((o) => o.MaDH);
+      const ph = codes.map(() => '?').join(',');
+      const [items] = await pool.query(`SELECT * FROM CHITIETDONHANG WHERE MaDH IN (${ph})`, codes);
+      const [ships] = await pool.query(`SELECT * FROM VANCHUYEN WHERE MaDH IN (${ph})`, codes);
+      const [pays] = await pool.query(`SELECT * FROM THANHTOAN WHERE MaDH IN (${ph}) ORDER BY Id DESC`, codes);
+      const [invs] = await pool.query(`SELECT MaHD, MaDH, NgayLap, TongTien, TrangThai FROM HOADON WHERE MaDH IN (${ph})`, codes);
+      const [rets] = await pool.query(`SELECT * FROM HOANHANG WHERE MaDH IN (${ph}) ORDER BY NgayTao DESC`, codes);
+
+      const byItems = {};
+      for (const it of items) (byItems[it.MaDH] ||= []).push(it);
+      const byShip = {};
+      for (const s of ships) byShip[s.MaDH] = s;
+      const byPay = {};
+      for (const p of pays) (byPay[p.MaDH] ||= []).push(p);
+      const byInv = {};
+      for (const h of invs) byInv[h.MaDH] = h;
+
+      orders = ordRows.map((o) => ({
+        ...o,
+        items: byItems[o.MaDH] || [],
+        shipping: byShip[o.MaDH] || null,
+        payments: byPay[o.MaDH] || [],
+        invoice: byInv[o.MaDH] || null
+      }));
+      returns = rets;
+    } else if (c.SoDienThoai && String(c.SoDienThoai).trim()) {
+      const [rets] = await pool.query(
+        "SELECT * FROM HOANHANG WHERE REPLACE(SoDienThoai, ' ', '') = REPLACE(?, ' ', '') ORDER BY NgayTao DESC LIMIT 20",
+        [String(c.SoDienThoai).trim()]
       );
-      if (ordRows.length) {
-        const codes = ordRows.map((o) => o.MaDH);
-        const ph = codes.map(() => '?').join(',');
-        const [items] = await pool.query(`SELECT * FROM CHITIETDONHANG WHERE MaDH IN (${ph})`, codes);
-        const [ships] = await pool.query(`SELECT * FROM VANCHUYEN WHERE MaDH IN (${ph})`, codes);
-        const [pays] = await pool.query(`SELECT * FROM THANHTOAN WHERE MaDH IN (${ph}) ORDER BY Id DESC`, codes);
-        const [invs] = await pool.query(`SELECT MaHD, MaDH, NgayLap, TrangThai FROM HOADON WHERE MaDH IN (${ph})`, codes);
-
-        const byItems = {};
-        for (const it of items) (byItems[it.MaDH] ||= []).push(it);
-        const byShip = {};
-        for (const s of ships) byShip[s.MaDH] = s;
-        const byPay = {};
-        for (const p of pays) (byPay[p.MaDH] ||= []).push(p);
-        const byInv = {};
-        for (const h of invs) byInv[h.MaDH] = h;
-
-        orders = ordRows.map((o) => ({
-          ...o,
-          items: byItems[o.MaDH] || [],
-          shipping: byShip[o.MaDH] || null,
-          payments: byPay[o.MaDH] || [],
-          invoice: byInv[o.MaDH] || null
-        }));
-      }
+      returns = rets;
     }
+
+    const stats = {
+      totalOrders: orders.length,
+      processingOrders: orders.filter((o) => ['ChoXacNhan', 'DaXacNhan', 'DangGiao'].includes(o.TrangThaiDH)).length,
+      completedOrders: orders.filter((o) => o.TrangThaiDH === 'HoanThanh').length,
+      cancelledOrders: orders.filter((o) => o.TrangThaiDH === 'DaHuy').length,
+      totalSpent: orders
+        .filter((o) => o.TrangThaiDH !== 'DaHuy')
+        .reduce((sum, o) => sum + Number(o.TongTien || 0), 0)
+    };
 
     res.json({
       user: {
@@ -1212,10 +1257,44 @@ router.get('/customer/me', requireCustomer, async (req, res, next) => {
         email: c.Email || '',
         soDienThoai: c.SoDienThoai || '',
         diaChi: c.DiaChi || '',
-        vaiTro: c.VaiTro || 'khach_hang'
+        vaiTro: c.VaiTro || 'khach_hang',
+        ngayTao: c.NgayTao || null
       },
-      orders
+      stats,
+      orders,
+      returns
     });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Cho phep khach tu huy don hang khi don con o trang thai ChoXacNhan
+router.post('/customer/orders/:maDH/cancel', requireCustomer, async (req, res, next) => {
+  try {
+    const c = req.customer;
+    const { maDH } = req.params;
+    const lyDo = String(req.body.lyDo || 'Khách hàng tự hủy đơn').trim();
+
+    const [rows] = await pool.query('SELECT * FROM DONHANG WHERE MaDH = ? LIMIT 1', [maDH]);
+    if (!rows.length) return res.status(404).json({ message: 'Không tìm thấy đơn hàng' });
+    const ord = rows[0];
+
+    const isOwner =
+      (ord.MaTK && String(ord.MaTK) === String(c.MaTK)) ||
+      (c.SoDienThoai && String(ord.SoDienThoai || '').replace(/\s+/g, '') === String(c.SoDienThoai).replace(/\s+/g, '')) ||
+      (c.Email && String(ord.Email || '').toLowerCase() === String(c.Email).toLowerCase());
+
+    if (!isOwner) return res.status(403).json({ message: 'Bạn không có quyền thao tác trên đơn hàng này' });
+    if (ord.TrangThaiDH !== 'ChoXacNhan') {
+      return res.status(400).json({ message: 'Chỉ có thể hủy đơn khi đơn hàng đang ở trạng thái Chờ xác nhận' });
+    }
+
+    await pool.query(
+      "UPDATE DONHANG SET TrangThaiDH = 'DaHuy', GhiChu = CONCAT(IFNULL(GhiChu, ''), ' [Khách hủy: ', ?, ']') WHERE MaDH = ?",
+      [lyDo, maDH]
+    );
+    res.json({ message: `Đã hủy đơn hàng ${maDH} thành công` });
   } catch (err) {
     next(err);
   }
@@ -1248,7 +1327,7 @@ router.put('/customer/profile', requireCustomer, async (req, res, next) => {
       [String(hoTen).trim(), String(email || '').trim(), String(soDienThoai || '').trim(), String(diaChi || '').trim(), req.customer.MaTK]
     );
     res.json({
-      message: 'Đã cập nhật thông tin tài khoản thành công!',
+      message: 'Đã cập nhật thông tin cá nhân thành công!',
       user: {
         hoTen: String(hoTen).trim(),
         email: String(email || '').trim(),
