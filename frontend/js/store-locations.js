@@ -153,9 +153,35 @@
     .gc-st-foot strong { color: #fde68a; }
 
     .gc-footer-company-note {
-      margin-top: 10px; font-size: 12.5px; color: #d6d3d1; line-height: 1.5;
+      width: 100%;
+      flex: 0 0 100%;
+      margin: 14px auto 0;
+      padding: 14px 190px 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      font-size: 12.5px;
+      color: #d6d3d1;
+      line-height: 1.6;
+      letter-spacing: 0.2px;
+      box-sizing: border-box;
     }
-    .gc-footer-company-note strong { color: #fef08a; }
+    .gc-footer-company-note strong { color: #fde68a; font-weight: 600; }
+    .gc-footer-company-note .gc-fnote-btn {
+      display: inline-block;
+      margin-left: 8px;
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .gc-footer-company-note .gc-fnote-btn:hover { color: #fde68a; }
+    @media (max-width: 960px) {
+      .gc-footer-company-note {
+        padding: 12px 16px 68px;
+        font-size: 12px;
+      }
+    }
     .gc-store-trigger { cursor: pointer; transition: color .15s; }
     .gc-store-trigger:hover { color: #fde68a !important; text-decoration: underline; }
   `;
@@ -289,16 +315,13 @@
     });
 
     // Bo sung dong xac nhan don vi quan ly vao footer (khong trung lap)
-    const footer = document.querySelector('footer, .site-footer');
+        const footer = document.querySelector('footer, .site-footer');
     if (footer && !footer.querySelector('.gc-footer-company-note')) {
-      const target =
-        footer.querySelector('.footer-bottom, .copyright, .footer-copy') ||
-        footer.querySelector('.footer-col, .footer-brand') ||
-        footer;
       const note = document.createElement('div');
       note.className = 'gc-footer-company-note';
-      note.innerHTML = `Cơ sở chính <strong>GIANG’S CLOSET</strong> &amp; toàn bộ hệ thống cửa hàng thuộc quản lý của <strong>${esc(COMPANY_NAME)}</strong>.`;
-      target.appendChild(note);
+      note.innerHTML = `Cơ sở chính <strong>GIANG’S CLOSET</strong> &amp; toàn bộ hệ thống cửa hàng thuộc quản lý của <strong>${esc(COMPANY_NAME)}</strong>. <span class="gc-fnote-btn" role="button" tabindex="0">Xem 5 cơ sở ↗</span>`;
+      note.querySelector('.gc-fnote-btn').onclick = openStoreModal;
+      footer.appendChild(note);
     }
   }
 
