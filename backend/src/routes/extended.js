@@ -123,7 +123,13 @@ async function requireCustomer(req, res, next) {
     if (!token) return res.status(401).json({ message: 'Vui lòng đăng nhập' });
     const decoded = jwt.verify(token, JWT_SECRET);
     const id = decoded.maTK || decoded.MaTK || decoded.id;
-    const [rows] = await pool.query('SELECT * FROM TAIKHOAN WHERE MaTK = ? LIMIT 1', [id]);
+    const uname = decoded.tenDangNhap || decoded.TenDangNhap || decoded.username;
+    let rows = [];
+    if (id) {
+      [rows] = await pool.query('SELECT * FROM TAIKHOAN WHERE MaTK = ? LIMIT 1', [id]);
+    } else if (uname) {
+      [rows] = await pool.query('SELECT * FROM TAIKHOAN WHERE TenDangNhap = ? LIMIT 1', [uname]);
+    }
     if (!rows.length || Number(rows[0].TrangThai ?? 1) === 0) {
       return res.status(403).json({ message: 'Tài khoản không hợp lệ hoặc đã bị khóa' });
     }
@@ -1112,24 +1118,32 @@ router.get('/admin/reports', requirePerm('THONG_KE'), async (req, res, next) => 
 });
 
 // ============================================================
-// 10. TRA CUU VAN CHUYEN/THANH TOAN & DOI MAT KHAU KHACH (F06, 2.3.12)
+// 10. TRA CUU VAN CHUYEN/THANH TOAN, HO SO & DOI MAT KHAU KHACH (F06, 2.3.12)
 // ============================================================
 router.get('/orders/lookup-extra', async (req, res, next) => {
   try {
     const maDH = String(req.query.maDH || '').trim();
     const sdt = String(req.query.soDienThoai || req.query.sdt || '').trim();
-    if (!maDH || !sdt) return res.status(400).json({ message: 'Vui lòng nhập mã đơn và số điện thoại xác thực' });
+    if (!maDH || !sdt) {
+      return res.status(400).json({ message: 'Vui lòng nhập đầy đủ Mã đơn hàng và Số điện thoại nhận hàng' });
+    }
 
     const [orders] = await pool.query(
-      'SELECT * FROM DONHANG WHERE MaDH = ? AND SoDienThoai = ? LIMIT 1',
+      "SELECT * FROM DONHANG WHERE UPPER(TRIM(MaDH)) = UPPER(?) AND REPLACE(SoDienThoai, ' ', '') = REPLACE(?, ' ', '') LIMIT 1",
       [maDH, sdt]
     );
-    if (!orders.length) return res.status(404).json({ message: 'Không tìm thấy đơn hàng khớp với số điện thoại' });
+    if (!orders.length) {
+      return res.status(404).json({ message: 'Không tìm thấy đơn hàng khớp với số điện thoại xác thực' });
+    }
 
-    const [items] = await pool.query('SELECT * FROM CHITIETDONHANG WHERE MaDH = ?', [maDH]);
-    const [ship] = await pool.query('SELECT * FROM VANCHUYEN WHERE MaDH = ? LIMIT 1', [maDH]);
-    const [payments] = await pool.query('SELECT PhuongThuc, SoTien, MaGiaoDich, TrangThai, NgayThanhToan FROM THANHTOAN WHERE MaDH = ? ORDER BY Id DESC', [maDH]);
-    const [invoice] = await pool.query('SELECT MaHD, NgayLap, TrangThai FROM HOADON WHERE MaDH = ? LIMIT 1', [maDH]);
+    const realMaDH = orders[0].MaDH;
+    const [items] = await pool.query('SELECT * FROM CHITIETDONHANG WHERE MaDH = ?', [realMaDH]);
+    const [ship] = await pool.query('SELECT * FROM VANCHUYEN WHERE MaDH = ? LIMIT 1', [realMaDH]);
+    const [payments] = await pool.query(
+      'SELECT PhuongThuc, SoTien, MaGiaoDich, TrangThai, NgayThanhToan, NgayTao FROM THANHTOAN WHERE MaDH = ? ORDER BY Id DESC',
+      [realMaDH]
+    );
+    const [invoice] = await pool.query('SELECT MaHD, NgayLap, TongTien, TrangThai FROM HOADON WHERE MaDH = ? LIMIT 1', [realMaDH]);
 
     res.json({
       order: orders[0],
@@ -1137,6 +1151,70 @@ router.get('/orders/lookup-extra', async (req, res, next) => {
       shipping: ship[0] || null,
       payments,
       invoice: invoice[0] || null
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.get('/customer/me', requireCustomer, async (req, res, next) => {
+  try {
+    const c = req.customer;
+    const conds = [];
+    const params = [];
+    if (c.SoDienThoai && String(c.SoDienThoai).trim()) {
+      conds.push("REPLACE(SoDienThoai, ' ', '') = REPLACE(?, ' ', '')");
+      params.push(String(c.SoDienThoai).trim());
+    }
+    if (c.Email && String(c.Email).trim()) {
+      conds.push('LOWER(Email) = LOWER(?)');
+      params.push(String(c.Email).trim());
+    }
+
+    let orders = [];
+    if (conds.length) {
+      const [ordRows] = await pool.query(
+        `SELECT * FROM DONHANG WHERE ${conds.join(' OR ')} ORDER BY NgayDat DESC LIMIT 30`,
+        params
+      );
+      if (ordRows.length) {
+        const codes = ordRows.map((o) => o.MaDH);
+        const ph = codes.map(() => '?').join(',');
+        const [items] = await pool.query(`SELECT * FROM CHITIETDONHANG WHERE MaDH IN (${ph})`, codes);
+        const [ships] = await pool.query(`SELECT * FROM VANCHUYEN WHERE MaDH IN (${ph})`, codes);
+        const [pays] = await pool.query(`SELECT * FROM THANHTOAN WHERE MaDH IN (${ph}) ORDER BY Id DESC`, codes);
+        const [invs] = await pool.query(`SELECT MaHD, MaDH, NgayLap, TrangThai FROM HOADON WHERE MaDH IN (${ph})`, codes);
+
+        const byItems = {};
+        for (const it of items) (byItems[it.MaDH] ||= []).push(it);
+        const byShip = {};
+        for (const s of ships) byShip[s.MaDH] = s;
+        const byPay = {};
+        for (const p of pays) (byPay[p.MaDH] ||= []).push(p);
+        const byInv = {};
+        for (const h of invs) byInv[h.MaDH] = h;
+
+        orders = ordRows.map((o) => ({
+          ...o,
+          items: byItems[o.MaDH] || [],
+          shipping: byShip[o.MaDH] || null,
+          payments: byPay[o.MaDH] || [],
+          invoice: byInv[o.MaDH] || null
+        }));
+      }
+    }
+
+    res.json({
+      user: {
+        maTK: c.MaTK,
+        tenDangNhap: c.TenDangNhap,
+        hoTen: c.HoTen || '',
+        email: c.Email || '',
+        soDienThoai: c.SoDienThoai || '',
+        diaChi: c.DiaChi || '',
+        vaiTro: c.VaiTro || 'khach_hang'
+      },
+      orders
     });
   } catch (err) {
     next(err);
@@ -1153,7 +1231,7 @@ router.put('/customer/password', requireCustomer, async (req, res, next) => {
     if (!ok) return res.status(400).json({ message: 'Mật khẩu hiện tại không chính xác' });
     const hash = await bcrypt.hash(String(matKhauMoi), 10);
     await pool.query('UPDATE TAIKHOAN SET MatKhau = ? WHERE MaTK = ?', [hash, req.customer.MaTK]);
-    res.json({ message: 'Đổi mật khẩu thành công' });
+    res.json({ message: 'Đổi mật khẩu thành công!' });
   } catch (err) {
     next(err);
   }
@@ -1162,11 +1240,22 @@ router.put('/customer/password', requireCustomer, async (req, res, next) => {
 router.put('/customer/profile', requireCustomer, async (req, res, next) => {
   try {
     const { hoTen, email, soDienThoai, diaChi } = req.body;
+    if (!hoTen || !String(hoTen).trim()) {
+      return res.status(400).json({ message: 'Họ tên không được để trống' });
+    }
     await pool.query(
       'UPDATE TAIKHOAN SET HoTen = ?, Email = ?, SoDienThoai = ?, DiaChi = ? WHERE MaTK = ?',
-      [hoTen || req.customer.HoTen, email || '', soDienThoai || '', diaChi || '', req.customer.MaTK]
+      [String(hoTen).trim(), String(email || '').trim(), String(soDienThoai || '').trim(), String(diaChi || '').trim(), req.customer.MaTK]
     );
-    res.json({ message: 'Đã cập nhật thông tin tài khoản' });
+    res.json({
+      message: 'Đã cập nhật thông tin tài khoản thành công!',
+      user: {
+        hoTen: String(hoTen).trim(),
+        email: String(email || '').trim(),
+        soDienThoai: String(soDienThoai || '').trim(),
+        diaChi: String(diaChi || '').trim()
+      }
+    });
   } catch (err) {
     next(err);
   }
