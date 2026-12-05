@@ -9,7 +9,7 @@
     'Ho ho ho! Chúc nàng luôn xinh ✨',
     'Giáng Sinh an lành & ấm áp nhé 🎁',
     'Quà xinh đang bay tới nè ❄️',
-    'Chúc mùa lễ thật rạng rỡ nhé 🎄'
+    'Mùa lễ rạng rỡ cùng GIANG’S CLOSET 🎄'
   ];
 
   const miniSantaIcon = `
@@ -28,19 +28,14 @@
 
   const cuteSleighSvg = `
     <svg width="210" height="88" viewBox="0 0 230 96" aria-hidden="true">
-      <!-- Sao lấp lánh nhẹ phía sau -->
       <g class="n2s-twinkle" fill="#fde047">
         <path d="M12 24l1.5 3.5L17 29l-3.5 1.5L12 34l-1.5-3.5L7 29l3.5-1.5z"/>
         <circle cx="6" cy="46" r="2" opacity="0.8"/>
         <circle cx="18" cy="54" r="1.6" opacity="0.7"/>
       </g>
-
-      <!-- Thanh trượt vàng của xe -->
       <path d="M22 82 Q13 82 15 74 M22 82 L108 82 Q118 82 120 72" stroke="#f59e0b" stroke-width="3.2" fill="none" stroke-linecap="round"/>
       <line x1="40" y1="70" x2="40" y2="82" stroke="#d97706" stroke-width="2.6"/>
       <line x1="94" y1="70" x2="94" y2="82" stroke="#d97706" stroke-width="2.6"/>
-
-      <!-- Hộp quà pastel phía sau xe -->
       <g>
         <rect x="31" y="40" width="16" height="16" rx="3" fill="#6ee7b7"/>
         <rect x="37.5" y="40" width="3" height="16" fill="#fb7185"/>
@@ -48,21 +43,15 @@
         <rect x="44" y="36" width="14" height="18" rx="3" fill="#fde047"/>
         <rect x="49.5" y="36" width="3" height="18" fill="#ef4444"/>
       </g>
-
-      <!-- Ông Già Noel Chibi -->
       <g>
         <ellipse cx="75" cy="54" rx="16" ry="13" fill="#dc2626"/>
         <rect x="72" y="46" width="6" height="14" rx="3" fill="#fff"/>
-        <!-- Tay vẫy dễ thương -->
         <ellipse cx="92" cy="46" rx="6" ry="3.5" transform="rotate(-28 92 46)" fill="#dc2626"/>
         <circle cx="96" cy="43" r="3.4" fill="#fff"/>
-        <!-- Mặt tròn má hồng -->
         <circle cx="75" cy="34" r="13" fill="#fed7aa"/>
-        <!-- Râu trắng bông xù -->
         <circle cx="68" cy="42" r="5.5" fill="#fff"/>
         <circle cx="75" cy="45" r="6.8" fill="#fff"/>
         <circle cx="82" cy="42" r="5.5" fill="#fff"/>
-        <!-- Mắt long lanh + má hồng + mũi tròn -->
         <circle cx="70.5" cy="32" r="2.1" fill="#1e293b"/>
         <circle cx="71.2" cy="31.2" r="0.7" fill="#fff"/>
         <circle cx="79.5" cy="32" r="2.1" fill="#1e293b"/>
@@ -71,43 +60,30 @@
         <ellipse cx="83.5" cy="35.5" rx="2.7" ry="1.6" fill="#fb7185" opacity="0.65"/>
         <circle cx="75" cy="35" r="1.9" fill="#f87171"/>
         <path d="M72.5 38 Q75 40.5 77.5 38" stroke="#7c2d12" stroke-width="1.3" fill="none" stroke-linecap="round"/>
-        <!-- Mũ đỏ chóp bông -->
         <path d="M62 27 Q73 10 88 26 Q74 22 62 27 Z" fill="#e11d48"/>
         <path d="M65 21 Q56 17 53 24" stroke="#e11d48" stroke-width="5.5" fill="none" stroke-linecap="round"/>
         <rect x="60.5" y="23.5" width="29" height="5.5" rx="2.8" fill="#fff"/>
         <circle cx="52" cy="25" r="4" fill="#fff"/>
       </g>
-
-      <!-- Thân xe trượt tuyết đỏ viền vàng -->
       <path d="M24 51 C26 69 38 73 52 73 L98 73 C110 73 116 63 116 53 C108 53 102 59 94 59 L44 59 C34 59 30 51 24 51 Z" fill="#e11d48" stroke="#fde047" stroke-width="2" stroke-linejoin="round"/>
       <circle cx="74" cy="66" r="2.5" fill="#fde047"/>
       <circle cx="54" cy="66" r="2" fill="#fde047" opacity="0.85"/>
       <circle cx="94" cy="66" r="2" fill="#fde047" opacity="0.85"/>
-
-      <!-- Dây cương vàng -->
       <path d="M115 57 Q136 65 158 54" stroke="#fbbf24" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-
-      <!-- Tuần lộc Rudolf Chibi -->
       <g>
-        <!-- Chân đang bay nhảy -->
         <path d="M164 65 L155 76" stroke="#92400e" stroke-width="4.2" stroke-linecap="round"/>
         <path d="M170 67 L166 78" stroke="#78350f" stroke-width="4.2" stroke-linecap="round"/>
         <path d="M185 65 L197 73" stroke="#92400e" stroke-width="4.2" stroke-linecap="round"/>
         <path d="M182 67 L191 77" stroke="#78350f" stroke-width="4.2" stroke-linecap="round"/>
-        <!-- Thân tròn + đuôi bông -->
         <circle cx="156" cy="54" r="4.2" fill="#fef3c7"/>
         <ellipse cx="174" cy="58" rx="17" ry="11" fill="#c68642"/>
         <ellipse cx="175" cy="61.5" rx="10" ry="5.5" fill="#fde68a" opacity="0.72"/>
-        <!-- Khăn quàng đỏ + chuông vàng -->
         <path d="M181 48 Q188 53 194 49" stroke="#ef4444" stroke-width="5" fill="none" stroke-linecap="round"/>
         <circle cx="189" cy="54.5" r="3" fill="#facc15"/>
-        <!-- Gạc tuần lộc -->
         <path d="M187 29 L184 18 M185.5 23 L179 21 M195 29 L198 18 M196.5 23 L203 21" stroke="#78350f" stroke-width="2.4" stroke-linecap="round"/>
-        <!-- Tai + đầu tròn -->
         <ellipse cx="181" cy="34" rx="4.5" ry="2.6" transform="rotate(-25 181 34)" fill="#c68642"/>
         <circle cx="192" cy="40" r="11.5" fill="#c68642"/>
         <ellipse cx="201" cy="43" rx="6" ry="4.5" fill="#f3d0a4"/>
-        <!-- Mắt tròn + má hồng + mũi đỏ Rudolf -->
         <circle cx="194.5" cy="38" r="2.2" fill="#1e293b"/>
         <circle cx="195.2" cy="37.2" r="0.8" fill="#fff"/>
         <ellipse cx="191.5" cy="43.5" rx="2.6" ry="1.5" fill="#fb7185" opacity="0.6"/>
@@ -120,23 +96,19 @@
   const style = document.createElement('style');
   style.id = 'n2s-xmas-lite-style';
   style.textContent = `
-            #n2sPineGarland {
+    #n2sPineGarland {
       position: relative; width: 100%; height: 28px;
       background: linear-gradient(180deg, #0b1912 0%, #111111 100%);
       pointer-events: none; z-index: 9990; overflow: visible;
     }
     #n2sPineGarland::before {
       content: ''; position: absolute; inset: 0 0 -8px 0;
-      background-repeat: repeat-x;
-      background-position: top center;
-      background-size: 220px 34px;
+      background-repeat: repeat-x; background-position: top center; background-size: 220px 34px;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='34' viewBox='0 0 220 34'%3E%3Cdefs%3E%3CradialGradient id='r' cx='35%25' cy='30%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23fca5a5'/%3E%3Cstop offset='45%25' stop-color='%23dc2626'/%3E%3Cstop offset='100%25' stop-color='%237f1d1d'/%3E%3C/radialGradient%3E%3CradialGradient id='g' cx='35%25' cy='30%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23fef08a'/%3E%3Cstop offset='50%25' stop-color='%23eab308'/%3E%3Cstop offset='100%25' stop-color='%23a16207'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M0 4 Q55 21 110 6 T220 4' stroke='%230a2e1a' stroke-width='7'/%3E%3Cpath d='M0 5 Q55 20 110 7 T220 5' stroke='%2314532d' stroke-width='4.5'/%3E%3Cpath d='M8 5 L2 14 M16 7 L9 18 M25 10 L18 21 M35 12 L29 24 M46 14 L42 26 M58 14 L57 26 M70 13 L73 25 M82 11 L87 22 M94 9 L100 19 M106 7 L112 17 M118 8 L113 18 M129 10 L123 21 M141 12 L136 24 M153 14 L150 26 M165 14 L167 26 M177 13 L182 24 M189 10 L196 21 M201 7 L209 17 M212 5 L218 14' stroke='%23166534' stroke-width='2.6'/%3E%3Cpath d='M12 6 L19 15 M22 9 L30 18 M34 11 L43 20 M48 13 L40 22 M62 13 L53 23 M76 11 L68 21 M88 9 L80 18 M102 6 L95 16 M124 9 L132 18 M137 11 L146 21 M151 13 L143 23 M168 13 L160 23 M182 11 L174 20 M195 8 L187 17 M207 6 L200 15' stroke='%2322c55e' stroke-width='1.5' opacity='0.88'/%3E%3Cpath d='M42 13 L47 22 M64 13 L68 21 M158 13 L154 22 M176 11 L171 20' stroke='%2386efac' stroke-width='1' opacity='0.65'/%3E%3C/g%3E%3Cline x1='55' y1='14' x2='55' y2='21' stroke='%23facc15' stroke-width='1'/%3E%3Ccircle cx='55' cy='24.5' r='4.6' fill='url(%23r)'/%3E%3Ccircle cx='53.5' cy='23' r='1.1' fill='%23fff' opacity='0.85'/%3E%3Cline x1='165' y1='14' x2='165' y2='21' stroke='%23facc15' stroke-width='1'/%3E%3Ccircle cx='165' cy='24.5' r='4.6' fill='url(%23g)'/%3E%3Ccircle cx='163.5' cy='23' r='1.1' fill='%23fff' opacity='0.85'/%3E%3Ccircle cx='108' cy='10' r='2.3' fill='%23ef4444'/%3E%3Ccircle cx='112.5' cy='11.5' r='2.1' fill='%23dc2626'/%3E%3Ccircle cx='110' cy='13.8' r='2' fill='%23b91c1c'/%3E%3Ccircle cx='28' cy='12' r='2' fill='%23facc15'/%3E%3Ccircle cx='83' cy='13' r='2' fill='%23f87171'/%3E%3Ccircle cx='138' cy='13' r='2' fill='%23f87171'/%3E%3Ccircle cx='193' cy='11' r='2' fill='%23facc15'/%3E%3C/svg%3E");
     }
     #n2sPineGarland::after {
       content: ''; position: absolute; inset: 0 0 -4px 0;
-      background-repeat: repeat-x;
-      background-position: top center;
-      background-size: 220px 30px;
+      background-repeat: repeat-x; background-position: top center; background-size: 220px 30px;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='30' viewBox='0 0 220 30'%3E%3Ccircle cx='28' cy='12' r='4.5' fill='%23fef08a' opacity='0.45'/%3E%3Ccircle cx='28' cy='12' r='1.7' fill='%23fffbeb'/%3E%3Ccircle cx='83' cy='13' r='4.2' fill='%23fde047' opacity='0.4'/%3E%3Ccircle cx='83' cy='13' r='1.5' fill='%23fff'/%3E%3Ccircle cx='138' cy='13' r='4.2' fill='%23fef08a' opacity='0.45'/%3E%3Ccircle cx='138' cy='13' r='1.6' fill='%23fffbeb'/%3E%3Ccircle cx='193' cy='11' r='4.5' fill='%23fde047' opacity='0.42'/%3E%3Ccircle cx='193' cy='11' r='1.7' fill='%23fff'/%3E%3C/svg%3E");
       animation: n2sBlink 2.2s ease-in-out infinite alternate;
     }
@@ -152,19 +124,17 @@
       transform-origin: 20px 18px;
       animation: n2sBellSway 2.8s ease-in-out infinite alternate;
     }
-    @keyframes n2sBellSway {
-      from { transform: rotate(-4deg); }
-      to { transform: rotate(4deg); }
-    }
+    @keyframes n2sBellSway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+    @keyframes n2sBlink { from { opacity: 0.35; } to { opacity: 1; } }
     @media (max-width: 768px) {
       #n2sPineGarland { height: 22px; }
       .n2s-pine-corner { width: 44px; height: 36px; }
     }
-    @keyframes n2sBlink { from { opacity: 0.35; } to { opacity: 1; } } to { opacity: 1; } }
 
     #n2sSnowCanvas {
-      position: fixed; inset: 0; width: 100%; height: 100%;
-      pointer-events: none; z-index: 9988;
+      position: fixed !important; top: 0 !important; left: 0 !important;
+      width: 100vw !important; height: 100vh !important;
+      pointer-events: none !important; z-index: 9988 !important;
     }
 
     #n2sSantaBtn {
@@ -216,10 +186,9 @@
   `;
   document.head.appendChild(style);
 
-      // 1. Dải cành thông Noel 3D + đèn vàng ấm ở trên cùng (không che chữ topbar)
+  // 1. Dải cành thông 3D ở đầu trang
   const garland = document.createElement('div');
   garland.id = 'n2sPineGarland';
-
   const cornerSvg = `
     <svg viewBox="0 0 80 62" width="100%" height="100%" aria-hidden="true">
       <g fill="none" stroke-linecap="round">
@@ -240,14 +209,12 @@
       <circle cx="38.5" cy="15" r="2.3" fill="#ef4444"/>
       <circle cx="35.5" cy="17.5" r="2.1" fill="#b91c1c"/>
     </svg>`;
-
   ['left', 'right'].forEach((side) => {
     const c = document.createElement('div');
     c.className = `n2s-pine-corner ${side}`;
     c.innerHTML = cornerSvg;
     garland.appendChild(c);
   });
-
   document.body.prepend(garland);
 
   // 2. Nút gọi Ông Già Noel Chibi
@@ -273,9 +240,10 @@
 
   if (prefersReduced) return;
 
-  // 3. Tuyết rơi 1 Canvas khóa 24 FPS, tự dừng khi cuộn hoặc ẩn tab
+  // 3. Tuyết rơi 24 FPS — gán trực tiếp position: fixed để không bao giờ chiếm chiều cao trang
   const canvas = document.createElement('canvas');
   canvas.id = 'n2sSnowCanvas';
+  canvas.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:9988;';
   document.body.appendChild(canvas);
   const ctx = canvas.getContext('2d', { alpha: true });
 
@@ -316,7 +284,6 @@
     requestAnimationFrame(tick);
     if (document.hidden || isScrolling || now - lastFrame < FRAME_MS) return;
     lastFrame = now;
-
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = 'rgba(255, 255, 255, 0.82)';
     ctx.beginPath();
