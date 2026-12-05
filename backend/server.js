@@ -4,6 +4,7 @@ const express = require('express');
 const cors = require('cors');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 
+const engagementRoutes = require('./src/routes/engagement');
 const extendedRoutes = require('./src/routes/extended');
 const apiRoutes = require('./src/routes/api');
 
@@ -16,6 +17,7 @@ app.get('/api/health', (req, res) => {
   res.json({ ok: true, brand: 'GIANG’S CLOSET', time: new Date().toISOString() });
 });
 
+app.use('/api', engagementRoutes);
 app.use('/api', extendedRoutes);
 app.use('/api', apiRoutes);
 
