@@ -120,19 +120,24 @@
   const style = document.createElement('style');
   style.id = 'n2s-xmas-lite-style';
   style.textContent = `
-    #n2sXmasLights {
-      position: fixed; top: 0; left: 0; right: 0; height: 18px;
-      display: flex; justify-content: space-around; align-items: flex-start;
-      pointer-events: none; z-index: 9990; overflow: hidden;
+        #n2sPineGarland {
+      position: fixed; top: 0; left: 0; right: 0; height: 22px;
+      pointer-events: none; z-index: 9990; overflow: visible;
+      background-repeat: repeat-x;
+      background-position: top center;
+      background-size: 160px 18px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='18' viewBox='0 0 160 18'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M0 2 Q40 12 80 3 T160 2' stroke='%2314532d' stroke-width='3'/%3E%3Cpath d='M8 3 L3 10 M16 5 L12 12 M26 7 L22 14 M36 8 L34 15 M46 8 L49 15 M56 7 L61 13 M68 5 L73 11 M88 4 L83 11 M98 6 L94 13 M110 8 L107 15 M122 8 L125 15 M134 7 L139 13 M146 5 L151 11' stroke='%23166534' stroke-width='2'/%3E%3Cpath d='M12 4 L18 11 M30 7 L37 13 M50 7 L44 13 M72 4 L66 10 M92 5 L99 12 M116 8 L111 14 M138 6 L132 12' stroke='%2322c55e' stroke-width='1.3' opacity='0.85'/%3E%3C/g%3E%3Ccircle cx='39' cy='10' r='2.3' fill='%23dc2626'/%3E%3Ccircle cx='43' cy='11' r='2.1' fill='%23ef4444'/%3E%3Ccircle cx='118' cy='10' r='2.3' fill='%23dc2626'/%3E%3Ccircle cx='122' cy='11' r='2.1' fill='%23ef4444'/%3E%3Ccircle cx='80' cy='7' r='2.2' fill='%23facc15'/%3E%3Ccircle cx='158' cy='6' r='2' fill='%23facc15'/%3E%3C/svg%3E");
     }
-    #n2sXmasLights span {
-      width: 8px; height: 11px; border-radius: 50%; margin-top: 3px;
-      background: var(--c); opacity: 0.9;
-      animation: n2sBlink 2.2s ease-in-out infinite alternate;
-      animation-delay: var(--d);
+    .n2s-pine-corner {
+      position: fixed; top: 0; z-index: 9991; pointer-events: none;
+      width: 68px; height: 42px;
     }
-    @keyframes n2sBlink { from { opacity: 0.35; } to { opacity: 1; } }
-    body.n2s-scrolling #n2sXmasLights span { animation-play-state: paused; }
+    .n2s-pine-corner.left { left: 0; }
+    .n2s-pine-corner.right { right: 0; transform: scaleX(-1); }
+    @media (max-width: 768px) {
+      .n2s-pine-corner { width: 46px; height: 28px; }
+    }
+    @keyframes n2sBlink { from { opacity: 0.45; } to { opacity: 1; } }
 
     #n2sSnowCanvas {
       position: fixed; inset: 0; width: 100%; height: 100%;
@@ -188,18 +193,33 @@
   `;
   document.head.appendChild(style);
 
-  // 1. Dây đèn Noel nhẹ
-  const lights = document.createElement('div');
-  lights.id = 'n2sXmasLights';
-  const colors = ['#ef4444', '#22c55e', '#facc15', '#38bdf8'];
-  const bulbCount = isMobile ? 12 : 22;
-  for (let i = 0; i < bulbCount; i++) {
-    const b = document.createElement('span');
-    b.style.setProperty('--c', colors[i % colors.length]);
-    b.style.setProperty('--d', ((i % 4) * 0.45) + 's');
-    lights.appendChild(b);
-  }
-  document.body.appendChild(lights);
+    // 1. Dải cành thông Noel SVG siêu nhẹ ở mép trên cùng
+  const garland = document.createElement('div');
+  garland.id = 'n2sPineGarland';
+  document.body.appendChild(garland);
+
+  const cornerSvg = `
+    <svg viewBox="0 0 80 50" width="100%" height="100%" aria-hidden="true">
+      <g fill="none" stroke-linecap="round">
+        <path d="M0 0 Q22 10 48 6" stroke="#14532d" stroke-width="5"/>
+        <path d="M0 4 Q14 22 10 42" stroke="#14532d" stroke-width="4.5"/>
+        <path d="M6 6 L22 18 M14 5 L32 14 M24 6 L42 12 M4 14 L18 26 M5 24 L16 34" stroke="#166534" stroke-width="2.6"/>
+        <path d="M10 3 L26 11 M18 3 L36 8 M3 10 L14 21 M3 20 L13 30" stroke="#22c55e" stroke-width="1.5" opacity="0.9"/>
+      </g>
+      <path d="M12 12 C4 7 4 19 12 15 C20 19 20 7 12 12 Z" fill="#e11d48"/>
+      <path d="M12 14 L8 23 M12 14 L16 23" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="12" cy="13.5" r="2.6" fill="#fb7185"/>
+      <circle cx="28" cy="11" r="2.6" fill="#dc2626"/>
+      <circle cx="32" cy="13" r="2.2" fill="#ef4444"/>
+      <circle cx="18" cy="23" r="2.3" fill="#facc15"/>
+    </svg>`;
+
+  ['left', 'right'].forEach((side) => {
+    const c = document.createElement('div');
+    c.className = `n2s-pine-corner ${side}`;
+    c.innerHTML = cornerSvg;
+    document.body.appendChild(c);
+  });
 
   // 2. Nút gọi Ông Già Noel Chibi
   const btn = document.createElement('button');
