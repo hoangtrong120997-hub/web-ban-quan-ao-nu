@@ -1,9 +1,7 @@
-/* Tối ưu hiệu năng cuộn và chuyển trang (không dùng @view-transition & will-change hàng loạt gây tràn VRAM) */
 html {
   text-rendering: optimizeSpeed;
 }
 
-/* Chống nhảy bố cục và giảm tải render cho các khối phía dưới */
 .site-footer,
 .alb-others-section,
 .lookbook-section {
@@ -20,7 +18,6 @@ html {
   contain: layout style paint;
 }
 
-/* Tạm dừng hiệu ứng trang trí trong lúc đang cuộn trang để đạt 60fps */
 body.n2s-scrolling [class*="snow"],
 body.n2s-scrolling [class*="xmas"],
 body.n2s-scrolling [class*="noel"],
@@ -29,19 +26,6 @@ body.n2s-scrolling [class*="light"] {
   animation-play-state: paused !important;
 }
 
-/* Chế độ Siêu Mượt: tắt hẳn tuyết rơi, đèn nháy và tuần lộc (người dùng bật/tắt 1 chạm) */
-body.n2s-lite-mode [class*="snow"],
-body.n2s-lite-mode [class*="xmas-light"],
-body.n2s-lite-mode [class*="christmas-light"],
-body.n2s-lite-mode [class*="sleigh"],
-body.n2s-lite-mode [class*="reindeer"],
-body.n2s-lite-mode canvas[id*="snow"],
-body.n2s-lite-mode canvas[class*="snow"] {
-  display: none !important;
-  animation: none !important;
-}
-
-/* Thanh tiến trình mảnh khi chuyển trang */
 #n2sTopBarLoader {
   position: fixed;
   top: 0;
@@ -56,24 +40,4 @@ body.n2s-lite-mode canvas[class*="snow"] {
 }
 #n2sTopBarLoader.active {
   opacity: 1;
-}
-
-/* Nút chuyển nhanh Chế độ Siêu Mượt ở góc dưới trái (phía trên nút Noel) */
-#n2sPerfToggle {
-  position: fixed;
-  left: 14px;
-  bottom: 72px;
-  z-index: 9999;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(24, 24, 24, 0.84);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 6px 11px;
-  border-radius: 999px;
-  cursor: pointer;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
-}
-#n2sPerfToggle:hover {
-  background: #111;
 }

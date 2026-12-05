@@ -4,6 +4,8 @@
   const BG_REFRESH_MS = 35 * 1000;
   const CACHEABLE_API = /\/api\/(storefront|albums(\/[^/?#]+)?|products\/[^/?#]+)$/;
 
+  try { localStorage.removeItem('n2s_lite_mode'); } catch {}
+
   const nativeFetch = window.fetch.bind(window);
   const inflight = new Map();
   const prefetchedPages = new Set();
@@ -49,7 +51,6 @@
     return p;
   }
 
-  // Cache API đọc dữ liệu (không đụng đơn hàng / đăng nhập / admin)
   window.fetch = function (input, init) {
     const method = (init && init.method ? init.method : 'GET').toUpperCase();
     const urlStr = typeof input === 'string' ? input : (input && input.url ? input.url : '');
@@ -72,7 +73,6 @@
     return nativeFetch(input, init);
   };
 
-  // Chỉ prefetch khi chuột dừng trên link >= 120ms (chống bắn request hàng loạt khi lướt chuột)
   let hoverTimer = null;
   function prefetchTarget(rawHref) {
     if (!rawHref || prefetchedPages.size >= 6) return;
@@ -133,7 +133,6 @@
     clearTimeout(hoverTimer);
   }, { passive: true });
 
-  // Tạm dừng animation trang trí khi đang cuộn chuột để không tụt FPS
   let scrollTimer = null;
   window.addEventListener('scroll', () => {
     if (!document.body.classList.contains('n2s-scrolling')) {
@@ -145,7 +144,6 @@
     }, 140);
   }, { passive: true });
 
-  // Thanh loading mảnh khi bấm chuyển trang
   const bar = document.createElement('div');
   bar.id = 'n2sTopBarLoader';
   document.body.appendChild(bar);
@@ -167,7 +165,6 @@
     bar.style.width = '0';
   });
 
-  // Tự động gắn loading="lazy" + decoding="async" cho ảnh nằm ngoài khung đầu tiên
   function optimizeImgs(root) {
     (root || document).querySelectorAll('img').forEach((img, idx) => {
       if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
@@ -178,7 +175,6 @@
   }
   optimizeImgs(document);
 
-  // Giảm bớt số lượng bông tuyết DOM nếu vượt quá 14 bông để nhẹ CPU
   function trimSnowflakes() {
     const flakes = document.querySelectorAll('.snowflake, .xmas-snowflake, [class*="snowflake"]');
     if (flakes.length > 14) {
@@ -188,27 +184,6 @@
     }
   }
   setTimeout(trimSnowflakes, 600);
-
-  // Nút bật/tắt nhanh Chế độ Siêu Mượt (tắt hiệu ứng Noel)
-  const LITE_KEY = 'n2s_lite_mode';
-  const btn = document.createElement('button');
-  btn.id = 'n2sPerfToggle';
-  btn.type = 'button';
-
-  function applyLiteMode(isLite) {
-    document.body.classList.toggle('n2s-lite-mode', isLite);
-    btn.textContent = isLite ? '❄️ Bật hiệu ứng Noel' : '⚡ Tắt hiệu ứng Noel';
-    try { localStorage.setItem(LITE_KEY, isLite ? '1' : '0'); } catch {}
-  }
-
-  let savedLite = false;
-  try { savedLite = localStorage.getItem(LITE_KEY) === '1'; } catch {}
-  applyLiteMode(savedLite);
-
-  btn.addEventListener('click', () => {
-    applyLiteMode(!document.body.classList.contains('n2s-lite-mode'));
-  });
-  document.body.appendChild(btn);
 
   new MutationObserver((muts) => {
     for (const m of muts) {
