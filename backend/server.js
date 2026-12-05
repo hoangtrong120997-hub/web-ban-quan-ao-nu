@@ -1,0 +1,31 @@
+const path = require('path');
+const express = require('express');
+const cors = require('cors');
+require('dotenv').config({ path: path.join(__dirname, '.env') });
+
+const apiRoutes = require('./src/routes/api');
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+app.get('/api/health', (req, res) => {
+  res.json({ ok: true, brand: 'NHÓM 2 STORE', time: new Date().toISOString() });
+});
+
+app.use('/api', apiRoutes);
+
+app.use(express.static(path.join(__dirname, '../frontend')));
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/index.html'));
+});
+
+app.use((err, req, res, next) => {
+  console.error('API Error:', err.message);
+  res.status(500).json({ message: err.message || 'Lỗi máy chủ' });
+});
+
+const PORT = process.env.PORT || 4000;
+app.listen(PORT, () => {
+  console.log(`Server NHOM 2 STORE dang chay tai http://localhost:${PORT}`);
+});

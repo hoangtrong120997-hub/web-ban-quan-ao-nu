@@ -1,0 +1,84 @@
+/* Chuyển trang mượt không chớp trắng (Chrome/Edge hiện đại) */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: n2sFadeOut 150ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+::view-transition-new(root) {
+  animation: n2sFadeIn 180ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes n2sFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0.92; }
+}
+@keyframes n2sFadeIn {
+  from { opacity: 0.92; }
+  to { opacity: 1; }
+}
+
+html {
+  scroll-behavior: smooth;
+  text-rendering: optimizeSpeed;
+}
+
+/* Giảm tải render cho các phần nằm dưới màn hình đầu tiên */
+.site-footer,
+.alb-others-section,
+.lookbook-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 600px;
+}
+
+/* Khung ảnh mượt, chống giật bố cục khi ảnh tải xong */
+.product-media,
+.sale-media,
+.alb-photo-item,
+.lookbook-banner,
+.hero {
+  contain: layout paint;
+  background-color: #f3f0ea;
+}
+
+.product-card,
+.sale-card,
+.lookbook-banner img,
+.alb-photo-item img {
+  will-change: transform;
+}
+
+/* Thanh tiến trình mảnh phía trên khi chuyển trang */
+#n2sTopBarLoader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0;
+  background: linear-gradient(90deg, #b48f64, #c1272d);
+  z-index: 99999;
+  opacity: 0;
+  pointer-events: none;
+  transition: width 240ms ease, opacity 200ms ease;
+}
+#n2sTopBarLoader.active {
+  opacity: 1;
+}
+
+/* Tối ưu hiệu ứng Giáng Sinh chạy bằng GPU */
+.snowflake,
+.xmas-snowflake,
+.santa-sleigh,
+.xmas-sleigh {
+  will-change: transform;
+  transform: translateZ(0);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
