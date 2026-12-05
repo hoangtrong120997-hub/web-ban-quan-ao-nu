@@ -1,3 +1,4 @@
+const compression = require('compression');
 const path = require('path');
 const express = require('express');
 const cors = require('cors');
@@ -6,6 +7,7 @@ require('dotenv').config({ path: path.join(__dirname, '.env') });
 const apiRoutes = require('./src/routes/api');
 
 const app = express();
+app.use(compression({ level: 6, threshold: 1024 }));
 app.use(cors());
 app.use(express.json());
 
