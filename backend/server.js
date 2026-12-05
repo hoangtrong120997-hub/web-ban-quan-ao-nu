@@ -13,7 +13,7 @@ app.use(cors());
 app.use(express.json());
 
 app.get('/api/health', (req, res) => {
-  res.json({ ok: true, brand: 'NHÓM 2 STORE', time: new Date().toISOString() });
+  res.json({ ok: true, brand: 'GIANG’S CLOSET', time: new Date().toISOString() });
 });
 
 app.use('/api', extendedRoutes);
@@ -31,5 +31,5 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 4000;
 app.listen(PORT, () => {
-  console.log(`Server NHOM 2 STORE dang chay tai http://localhost:${PORT}`);
+  console.log(`Server GIANG’S CLOSET dang chay tai http://localhost:${PORT}`);
 });

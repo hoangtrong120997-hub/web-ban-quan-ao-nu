@@ -256,7 +256,7 @@ function buildCartQrInfo(maDH = '') {
   const total = state.cart.reduce((s, i) => s + i.giaBan * i.soLuong, 0);
   const codeItems = state.cart.map((i) => `${i.maSP} (x${i.soLuong})`);
   const shortCodes = state.cart.map((i) => `${i.maSP}x${i.soLuong}`).join(' ');
-  const prefix = maDH ? maDH : 'NHOM2STORE';
+  const prefix = maDH ? maDH : 'GIANG’S CLOSET';
   const transferContent = `${prefix} ${shortCodes}`.trim().slice(0, 50);
   const qrUrl = `https://img.vietqr.io/image/${QR_BANK_CODE}-${QR_ACCOUNT_NO}-compact2.png?amount=${total}&addInfo=${encodeURIComponent(transferContent)}&accountName=${encodeURIComponent(QR_ACCOUNT_NAME)}`;
   return { total, codeItems, transferContent, qrUrl };
@@ -420,7 +420,7 @@ async function initAlbumPage() {
     state.gallery = a.gallery || [];
     state.products = data.products || [];
 
-    document.title = `${a.TenBST} — NHÓM 2 STORE`;
+    document.title = `${a.TenBST} — GIANG’S CLOSET`;
     document.getElementById('crumbTitle').textContent = a.TenBST;
     document.getElementById('albumTitle').textContent = a.TenBST;
     document.querySelector('#albumDate span').textContent = `Ngày đăng: ${a.NgayDang || '25-11-2026'}`;

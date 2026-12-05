@@ -1,5 +1,5 @@
 (function () {
-  const CACHE_PREFIX = 'n2s_api_cache_v3:';
+  const CACHE_PREFIX = 'n2s_api_cache_v5:';
   const FRESH_MS = 120 * 1000;
   const BG_REFRESH_MS = 35 * 1000;
   const CACHEABLE_API = /\/api\/(storefront|albums(\/[^/?#]+)?|products\/[^/?#]+)$/;
@@ -25,7 +25,7 @@
     const out = {};
     for (const [k, v] of Object.entries(data)) {
       if (k === 'AnhBanner' && typeof v === 'string') {
-        out[k] = toFastWebp(v, 1440, 82);
+        out[k] = toFastWebp(v, 1920, 82);
       } else if ((k === 'AnhChinh' || k === 'AnhPhu') && typeof v === 'string') {
         out[k] = toFastWebp(v, 560, 78);
       } else if (k === 'AnhGallery') {

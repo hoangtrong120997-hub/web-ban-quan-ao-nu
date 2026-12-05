@@ -39,7 +39,7 @@ router.use((req, res, next) => {
 });
 // === END N2S_RAM_CACHE ===
 
-// Dữ liệu tổng hợp cho trang chủ NHÓM 2 STORE
+// Dữ liệu tổng hợp cho trang chủ GIANG’S CLOSET
 router.get('/storefront', async (req, res, next) => {
   try {
     const [categories] = await pool.query('SELECT * FROM DANHMUC WHERE IFNULL(TrangThai, 1) = 1 ORDER BY ThuTu ASC');
@@ -207,7 +207,7 @@ router.post('/newsletter', async (req, res, next) => {
       return res.status(400).json({ message: 'Địa chỉ email không hợp lệ' });
     }
     await pool.query('INSERT IGNORE INTO DANGKY_UUDAI (Email) VALUES (?)', [email]);
-    res.json({ ok: true, message: 'Đăng ký nhận ưu đãi từ NHÓM 2 STORE thành công!' });
+    res.json({ ok: true, message: 'Đăng ký nhận ưu đãi từ GIANG’S CLOSET thành công!' });
   } catch (err) {
     next(err);
   }
@@ -497,7 +497,7 @@ router.post('/returns', async (req, res, next) => {
       maYC,
       maDH: order.MaDH,
       soTienHoan: Number(order.TongTien) || 0,
-      message: `Đã gửi yêu cầu hoàn hàng #${maYC} thành công! NHÓM 2 STORE sẽ liên hệ xác nhận trong 24h.`,
+      message: `Đã gửi yêu cầu hoàn hàng #${maYC} thành công! GIANG’S CLOSET sẽ liên hệ xác nhận trong 24h.`,
     });
   } catch (err) {
     next(err);

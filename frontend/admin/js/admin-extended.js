@@ -785,7 +785,7 @@
               <h3>HÓA ĐƠN BÁN HÀNG — ${esc(hd.MaHD)}</h3>
               <button class="ext-btn secondary sm" id="closeHdModal">Đóng</button>
             </div>
-            <p><strong>NHÓM 2 STORE</strong> • Mã đơn: ${esc(hd.MaDH)} • Ngày lập: ${fmtDt(hd.NgayLap)}</p>
+            <p><strong>GIANG’S CLOSET</strong> • Mã đơn: ${esc(hd.MaDH)} • Ngày lập: ${fmtDt(hd.NgayLap)}</p>
             <p>Khách hàng: <strong>${esc(hd.HoTenKhach)}</strong> (${esc(hd.SoDienThoai)}) • Trạng thái: <strong>${esc(hd.TrangThai)}</strong></p>
             <table style="margin:12px 0;width:100%;">
               <thead><tr><th>Sản phẩm</th><th>Biến thể</th><th>SL</th><th>Đơn giá</th><th>Thành tiền</th></tr></thead>

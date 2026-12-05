@@ -1,5 +1,61 @@
-html {
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
   text-rendering: optimizeSpeed;
+}
+
+/* Sửa triệt để lỗi Hero Banner bị lệch trái & hở trắng bên phải trên màn hình rộng (1920px / 2K) */
+.hero,
+.hero-slider,
+.hero-wrap,
+.hero-container,
+.hero-viewport {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  overflow: hidden;
+}
+
+.hero {
+  position: relative;
+  background-color: #f3f0ea;
+  contain: layout style paint;
+}
+
+.hero-slide,
+.hero-item {
+  width: 100% !important;
+  min-width: 100% !important;
+  flex: 0 0 100% !important;
+}
+
+.hero img,
+.hero-slide img,
+.hero-item img {
+  width: 100% !important;
+  max-width: none !important;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Căn giữa các khối khung nội dung trên mọi kích thước màn hình */
+.container,
+.topbar-inner,
+.header-inner,
+.footer-inner,
+.section-inner,
+.lookbook-section {
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .site-footer,
@@ -12,8 +68,7 @@ html {
 .product-media,
 .sale-media,
 .alb-photo-item,
-.lookbook-banner,
-.hero {
+.lookbook-banner {
   background-color: #f3f0ea;
   contain: layout style paint;
 }
@@ -40,4 +95,14 @@ body.n2s-scrolling [class*="light"] {
 }
 #n2sTopBarLoader.active {
   opacity: 1;
+}
+
+/* Tối ưu menu không bị rớt dòng hay lệch trên laptop 1280px - 1366px */
+@media (max-width: 1366px) {
+  .main-nav,
+  .nav-links,
+  header nav {
+    gap: 14px;
+    font-size: 13px;
+  }
 }

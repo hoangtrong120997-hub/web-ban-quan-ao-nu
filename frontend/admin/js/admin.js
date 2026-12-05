@@ -391,5 +391,5 @@ async function loadAllData() {
   }
 }
 
-document.getElementById('adminName').textContent = user?.hoTen || 'Nhóm 2 Demo';
+document.getElementById('adminName').textContent = user?.hoTen || 'GIANG’S CLOSET';
 loadAllData();

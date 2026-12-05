@@ -53,7 +53,7 @@
     return ss && JWT_RE.test(ss) ? ss : null;
   }
 
-  // CSS dong bo phong cach NHOM 2 STORE
+  // CSS dong bo phong cach GIANG’S CLOSET
   const style = document.createElement('style');
   style.id = 'n2s-cust-extra-style';
   style.textContent = `

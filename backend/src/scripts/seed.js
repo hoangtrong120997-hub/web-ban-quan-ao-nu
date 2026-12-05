@@ -337,7 +337,7 @@ const colorPalettes = [
   await conn.query(
     'INSERT INTO TAIKHOAN (TenDangNhap, MatKhau, HoTen, Email, SoDienThoai, VaiTro) VALUES ?',
     [[
-      ['bovacon', adminHash, 'Quản trị Nhóm 2 Demo', 'admin@nhom2store.vn', '0988123456', 'admin'],
+      ['bovacon', adminHash, 'Quản trị GIANG’S CLOSET', 'admin@GIANG’S CLOSET.vn', '0988123456', 'admin'],
       ['khachhang', custHash, 'Nguyễn Minh Anh', 'minhanh@gmail.com', '0912345678', 'customer'],
     ]]
   );

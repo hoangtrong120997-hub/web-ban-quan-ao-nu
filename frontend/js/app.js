@@ -473,7 +473,7 @@ function buildCartQrInfo(maDH = '') {
   const total = state.cart.reduce((s, i) => s + i.giaBan * i.soLuong, 0);
   const codeItems = state.cart.map((i) => `${i.maSP} (x${i.soLuong})`);
   const shortCodes = state.cart.map((i) => `${i.maSP}x${i.soLuong}`).join(' ');
-  const prefix = maDH ? maDH : 'NHOM2STORE';
+  const prefix = maDH ? maDH : 'GIANG’S CLOSET';
   const transferContent = `${prefix} ${shortCodes}`.trim().slice(0, 50);
   const qrUrl = `https://img.vietqr.io/image/${QR_BANK_CODE}-${QR_ACCOUNT_NO}-compact2.png?amount=${total}&addInfo=${encodeURIComponent(transferContent)}&accountName=${encodeURIComponent(QR_ACCOUNT_NAME)}`;
   return { total, codeItems, transferContent, qrUrl };
@@ -639,7 +639,7 @@ async function submitOrder(e) {
         ${data.qrUrl ? `
           <div class="qr-preview-box" style="margin-top:14px; text-align:left;">
             <div class="qr-preview-title">MÃ VIETQR THANH TOÁN ĐƠN HÀNG</div>
-            <img referrerpolicy="no-referrer" src="${data.qrUrl}" alt="VietQR NHÓM 2 STORE" />
+            <img referrerpolicy="no-referrer" src="${data.qrUrl}" alt="VietQR GIANG’S CLOSET" />
             <div class="qr-info-list">
               <div><span>Ngân hàng:</span><strong>MB Bank — ${QR_ACCOUNT_NO}</strong></div>
               <div><span>Chủ tài khoản:</span><strong>${QR_ACCOUNT_NAME}</strong></div>
@@ -648,7 +648,7 @@ async function submitOrder(e) {
               <div><span>Nội dung CK:</span><strong>${data.transferContent || data.maDH}</strong></div>
             </div>
           </div>
-        ` : `<p style="font-size:13px; color:var(--muted); margin:14px 0;">NHÓM 2 STORE sẽ liên hệ xác nhận và giao hàng tận nơi. Bạn thanh toán trực tiếp khi nhận hàng.</p>`}
+        ` : `<p style="font-size:13px; color:var(--muted); margin:14px 0;">GIANG’S CLOSET sẽ liên hệ xác nhận và giao hàng tận nơi. Bạn thanh toán trực tiếp khi nhận hàng.</p>`}
         <button class="btn-dark" style="margin-top:14px;" type="button" onclick="closeAllOverlays()">Tiếp tục mua sắm</button>
       </div>
     `;
