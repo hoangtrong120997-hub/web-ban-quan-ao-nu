@@ -64,7 +64,7 @@
           body: JSON.stringify({ tenDangNhap, matKhau }),
         });
         const data = await res.json();
-        if (!res.ok || !data.user || data.user.vaiTro !== 'admin') {
+        if (!res.ok || !data.user || !['admin','nhan_vien_ban_hang','nhan_vien_kho'].includes(String(data.user.vaiTro || '').toLowerCase())) {
           window.location.href = '/?err=auth';
           return;
         }

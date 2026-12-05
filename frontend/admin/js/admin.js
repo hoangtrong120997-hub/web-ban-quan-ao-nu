@@ -5,7 +5,7 @@ const user = (() => {
   catch { return null; }
 })();
 
-if (!token || !user || user.vaiTro !== 'admin') {
+if (!token || !user || !['admin','nhan_vien_ban_hang','nhan_vien_kho'].includes(String(user.vaiTro || '').toLowerCase())) {
   window.location.href = '/admin/login.html';
 }
 
@@ -23,6 +23,7 @@ const fmt = (n) => Number(n || 0).toLocaleString('vi-VN') + 'đ';
 const fmtDate = (d) => d ? new Date(d).toLocaleString('vi-VN') : '';
 const statusLabel = {
   ChoXacNhan: 'Chờ xác nhận',
+  DaXacNhan: 'Đã xác nhận',
   DangGiao: 'Đang giao',
   HoanThanh: 'Hoàn thành',
   DaHuy: 'Đã hủy',

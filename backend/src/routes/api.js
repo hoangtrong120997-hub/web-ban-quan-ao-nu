@@ -13,7 +13,7 @@ const CACHEABLE_PATHS = /^\/(storefront|albums(\/[^/?]+)?|products\/[^/?]+)$/;
 
 router.use((req, res, next) => {
   if (req.method !== 'GET') {
-    if (req.path.startsWith('/admin/products')) apiRamCache.clear();
+    if ((req.path.startsWith('/admin/products') || req.path.startsWith('/admin/categories') || req.path.startsWith('/admin/imports'))) apiRamCache.clear();
     return next();
   }
   if (!CACHEABLE_PATHS.test(req.path)) return next();
@@ -42,13 +42,14 @@ router.use((req, res, next) => {
 // Dữ liệu tổng hợp cho trang chủ NHÓM 2 STORE
 router.get('/storefront', async (req, res, next) => {
   try {
-    const [categories] = await pool.query('SELECT * FROM DANHMUC ORDER BY ThuTu ASC');
+    const [categories] = await pool.query('SELECT * FROM DANHMUC WHERE IFNULL(TrangThai, 1) = 1 ORDER BY ThuTu ASC');
     const [collections] = await pool.query('SELECT * FROM BOSUUTAP ORDER BY ThuTu ASC');
     const [products] = await pool.query(`
       SELECT sp.*, dm.TenDM, dm.Slug AS DanhMucSlug, bst.TenBST
       FROM SANPHAM sp
       JOIN DANHMUC dm ON sp.MaDM = dm.MaDM
       LEFT JOIN BOSUUTAP bst ON sp.MaBST = bst.MaBST
+      WHERE IFNULL(sp.TrangThai, 1) = 1 AND IFNULL(dm.TrangThai, 1) = 1
       ORDER BY sp.LaBanChay DESC, sp.DaBan DESC, sp.MaSP ASC
     `);
     res.json({ categories, collections, products });
